@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NoRel.Views.EditorPage"
+             Title="Edytor">
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <!-- TYTUŁ + GWIAZDKA -->
+        <Grid ColumnDefinitions="*,Auto">
+            <Entry Text="{Binding Note.Title}"
+                   Placeholder="Tytuł..."
+                   FontSize="20"
+                   TextColor="{StaticResource Text}"
+                   BackgroundColor="Transparent"/>
+
+            <Button Grid.Column="1"
+                    Text="★"
+                    FontSize="26"
+                    BackgroundColor="Transparent"
+                    TextColor="{Binding Note.IsFavorite,
+                        Converter={StaticResource FavoriteColorConverter}}"
+                    Command="{Binding ToggleFavoriteCommand}"/>
+
+        </Grid>
+
+        <!-- TREŚĆ -->
+        <Editor Text="{Binding Note.Content}"
+                Placeholder="Treść notatki..."
+                HeightRequest="300"
+                BackgroundColor="{StaticResource Card}"
+                TextColor="{StaticResource Text}"/>
+
+        <!-- TAGI -->
+        <Entry Text="{Binding TagsInput}"
+               Placeholder="Tagi (np. projekt, szkoła)"
+               BackgroundColor="{StaticResource Card}"
+               TextColor="{StaticResource Text}"/>
+
+        <!-- ZAŁĄCZNIKI -->
+        <Label Text="Załączniki"
+               FontAttributes="Bold"
+               TextColor="{StaticResource Text}"/>
+
+        <CollectionView ItemsSource="{Binding Note.Attachments}"
+                        ItemsLayout="HorizontalList"
+                        HeightRequest="80">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="6"
+           CornerRadius="14"
+           BackgroundColor="{StaticResource Card}"
+           WidthRequest="80"
+           HeightRequest="90">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                          Path=BindingContext.OpenAttachmentCommand}"
+        CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid RowDefinitions="*,Auto">
+
+                            <!-- OBRAZEK -->
+                            <Image Grid.Row="0"
+                   Source="{Binding ., Converter={StaticResource AttachmentImageConverter}}"
+                   Aspect="AspectFill"/>
+
+                            <!-- PRZYCISK X -->
+                            <Button Grid.Row="0"
+                    Text="✖"
+                    FontSize="10"
+                    BackgroundColor="#AA000000"
+                    TextColor="Red"
+                    WidthRequest="16"
+                    Padding="0"
+                    MaximumHeightRequest="16"
+                    MaximumWidthRequest="16"
+                    HeightRequest="16"
+                    CornerRadius="12"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="2"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                      Path=BindingContext.DeleteAttachmentCommand}"
+                    CommandParameter="{Binding .}" />
+
+                            <!-- NAZWA -->
+                            <Label Grid.Row="1"
+                   Text="{Binding FileName}"
+                   FontSize="9"
+                   LineBreakMode="TailTruncation"
+                   HorizontalTextAlignment="Center"/>
+                        </Grid>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="📎 Dodaj załącznik"
+                Command="{Binding AddAttachmentCommand}"
+                BackgroundColor="{StaticResource Card}"
+                TextColor="{StaticResource Text}"
+                CornerRadius="16"/>
+
+        <!-- ZAPIS / USUŃ -->
+        <VerticalStackLayout Spacing="8">
+
+            <Button Text="Zapisz"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Accent}"
+                    TextColor="White"
+                    CornerRadius="18"/>
+
+            <Button Text="Usuń"
+                    Command="{Binding DeleteCommand}"
+                    BackgroundColor="#DC2626"
+                    TextColor="White"
+                    CornerRadius="18"/>
+
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

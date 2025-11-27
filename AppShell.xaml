@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NoRel.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:NoRel.Views"
+    Title="NoRel" Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Notatki"
+        ContentTemplate="{DataTemplate views:HomePage}"
+        Route="home" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:EditorPage}"
+        Route="editor"
+        IsVisible="False"/>
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:FavoritesPage}"
+        Route="favorites"
+        IsVisible="False"/>
+
+
+</Shell>

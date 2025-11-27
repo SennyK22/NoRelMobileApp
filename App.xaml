@@ -1,0 +1,35 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:NoRel"
+                xmlns:converter="clr-namespace:NoRel.Converters"
+             x:Class="NoRel.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Color x:Key="Bg">#0F172A</Color>
+            <Color x:Key="Panel">#020617</Color>
+            <Color x:Key="Card">#1E293B</Color>
+            <Color x:Key="Accent">#7C3AED</Color>
+
+            <Color x:Key="Text">#F8FAFC</Color>
+            <Color x:Key="SubText">#94A3B8</Color>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Text}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource SubText}" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource Text}" />
+            </Style>
+
+            <!-- KONWERTERY -->
+            <converter:FavoriteColorConverter x:Key="FavoriteColorConverter"/>
+            <converter:AttachmentImageConverter x:Key="AttachmentImageConverter"/> "
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

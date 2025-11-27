@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NoRel.Views.HomePage" Title="Notatki">
+
+    <Grid Padding="16"
+          RowSpacing="10"
+          RowDefinitions="Auto,Auto,*">
+
+        <!-- WYSZUKIWARKA -->
+        <Entry Grid.Row="0"
+               Placeholder="Szukaj notatek..."
+               Text="{Binding SearchText}"
+               BackgroundColor="{StaticResource Card}"
+               TextColor="{StaticResource Text}"/>
+
+        <!-- PRZYCISKI -->
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="10">
+
+            <Button Text="⭐ Ulubione"
+                    Command="{Binding OpenFavoritesCommand}"
+                    BackgroundColor="{StaticResource Card}"
+                    TextColor="{StaticResource Text}"
+                    CornerRadius="16"/>
+
+            <Button Text="+ Nowa"
+                    Command="{Binding CreateNoteCommand}"
+                    BackgroundColor="{StaticResource Accent}"
+                    TextColor="White"
+                    CornerRadius="16"/>
+
+        </HorizontalStackLayout>
+
+        <!-- LISTA NOTATEK -->
+        <CollectionView Grid.Row="2"
+                ItemsSource="{Binding FilteredNotes}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame BackgroundColor="{StaticResource Card}"
+                   Margin="4"
+                   CornerRadius="16"
+                   Padding="12">
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenNoteCommand}"
+                        CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Text}" />
+
+                            <Label Text="{Binding Preview}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource SubText}"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="2" />
+                        </VerticalStackLayout>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
